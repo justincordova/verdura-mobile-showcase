@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdura Mobile Poster</title>
+<meta name="description" content="Verdura Mobile, a CS491 capstone at NJIT: greenhouse monitoring and control from a phone.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#173D2B; --leaf:#1E623C; --sage:#AFCBB4; --cream:#F4F1E8; --line:#D7D1C3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ink); color: #fff; font-family: Inter, Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 20px 16px; }
+  .frame { width: 100%; max-width: 1920px; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 12px; background: var(--cream); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+  .frame iframe { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .links a { color: #fff; text-decoration: none; border: 1px solid rgba(175,203,180,0.55); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 600; }
+  .links a:first-child { background: var(--sage); color: var(--ink); border-color: var(--sage); }
+  .hint { font-size: 13px; color: var(--sage); text-align: center; }
+  @media (orientation: landscape) and (max-height: 500px) { body { padding: 8px; gap: 8px; } .frame { width: auto; height: calc(100vh - 70px); } }
+</style>
+</head><body>
+  <div class="frame" id="frame"><iframe src="poster-animated.html" title="Verdura Mobile poster" scrolling="no"></iframe></div>
+  <div class="links">
+    <a href="Verdura_Mobile_Poster.pdf">Open the PDF</a>
+    <a href="Verdura_Mobile_Poster.png">Full-size image</a>
+    <a href="poster-animated.html">Animated, full screen</a>
+    <a href="Verdura_Mobile_Poster_Loop_1080p.mp4">Animated video</a>
+  </div>
+  <p class="hint">On a phone, turn it sideways or open the PDF to zoom in.</p>
+<script>
+  const frame = document.getElementById('frame');
+  const poster = frame.querySelector('iframe');
+  const fit = () => { poster.style.transform = `scale(${frame.clientWidth / 1920})`; };
+  new ResizeObserver(fit).observe(frame);
+  fit();
+</script>
+</body></html>
