@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdura Mobile Flyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#173D2B; --leaf:#1E623C; --sage:#AFCBB4; --sun:#E9B949; --cream:#F4F1E8; --card:#EAE6DA; --muted:#5E6B62; }
+  @page { size: 8.5in 11in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0B1F15; font-family: Inter, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--fit, 1)); background: var(--cream); width: 8.5in; height: 11in; overflow: hidden; display: flex; flex-direction: column; }
+
+  .hero { background: var(--ink); color: #fff; padding: 0.6in 0.6in 0.55in; position: relative; height: 5.65in; }
+  .leaf { position: absolute; right: -0.35in; top: 0.5in; width: 3.0in; opacity: 0.95; }
+  .eyebrow { font-size: 10.5pt; font-weight: 600; letter-spacing: 0.18em; color: var(--sage); text-transform: uppercase; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 60pt; line-height: 1; margin-top: 0.42in; letter-spacing: -0.01em; }
+  .sub { font-family: Fraunces, Georgia, serif; font-size: 21pt; color: var(--sage); margin-top: 0.14in; max-width: 4.6in; line-height: 1.2; }
+  .pitch { font-size: 13pt; line-height: 1.45; margin-top: 0.3in; max-width: 4.7in; color: #E8EFE9; }
+  .chips { display: flex; gap: 0.1in; margin-top: 0.28in; flex-wrap: wrap; }
+  .chip { border: 1px solid rgba(175,203,180,0.55); color: #fff; border-radius: 999px; padding: 0.06in 0.16in; font-size: 10.5pt; font-weight: 500; }
+
+  .date { position: absolute; left: 0.6in; bottom: -0.55in; background: var(--sun); color: var(--ink); border-radius: 0.16in; padding: 0.16in 0.3in 0.18in; box-shadow: 0 8px 22px rgba(23,61,43,0.22); }
+  .date .dow { font-size: 11pt; font-weight: 700; letter-spacing: 0.16em; }
+  .date .day { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34pt; line-height: 1.05; }
+
+  .body { flex: 1; padding: 0.85in 0.6in 0; display: grid; grid-template-columns: 1fr 2.35in; gap: 0.45in; }
+  .label { font-size: 9.5pt; font-weight: 700; letter-spacing: 0.16em; color: var(--leaf); text-transform: uppercase; margin-bottom: 0.06in; }
+  .row { margin-bottom: 0.2in; }
+  .big { font-family: Fraunces, Georgia, serif; font-size: 17pt; line-height: 1.2; }
+  .small { font-size: 10.5pt; color: var(--muted); margin-top: 0.03in; line-height: 1.35; }
+  .times { display: grid; grid-template-columns: 1fr 1fr; gap: 0.12in; }
+  .time { background: var(--card); border-radius: 0.12in; padding: 0.12in 0.16in; }
+  .time b { display: block; font-family: Fraunces, Georgia, serif; font-size: 16pt; font-weight: 600; }
+  .time span { font-size: 10pt; color: var(--muted); }
+
+  .try { border: 1px solid #D7D1C3; border-radius: 0.16in; padding: 0.22in 0.22in 0.1in; background: #fff; box-shadow: 0 6px 18px rgba(23,61,43,0.10); }
+  .try ol { list-style: none; margin-top: 0.08in; }
+  .try li { display: grid; grid-template-columns: 0.3in 1fr; align-items: start; margin-bottom: 0.16in; font-size: 11pt; line-height: 1.3; font-weight: 600; }
+  .try li span { display: block; font-size: 9.5pt; font-weight: 400; color: var(--muted); margin-top: 0.02in; }
+  .try .n { width: 0.22in; height: 0.22in; border-radius: 50%; background: var(--sun); color: var(--ink); font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 0.01in; }
+
+  .team { padding: 0.12in 0.6in 0.18in; }
+  .members { display: grid; grid-template-columns: 1fr 0.95fr 1.3fr 1.2fr 1fr; gap: 0.1in; margin-top: 0.08in; }
+  .m b { display: block; font-size: 10pt; font-weight: 600; }
+  .m span { font-size: 8.8pt; color: var(--muted); }
+
+  .foot { margin-top: auto; padding: 0.22in 0.6in 0.4in; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #D7D1C3; margin-left: 0.6in; margin-right: 0.6in; padding-left: 0; padding-right: 0; }
+  .sponsor { display: flex; align-items: center; gap: 0.12in; }
+  .sponsor img { width: 1.25in; height: 1.25in; object-fit: contain; margin: -0.18in -0.1in; }
+  .sponsor div { font-size: 9.5pt; color: var(--muted); }
+  .sponsor div b { display: block; font-size: 11pt; color: var(--ink); }
+  .right { text-align: right; font-size: 9.5pt; color: var(--muted); line-height: 1.45; }
+  .right b { color: var(--ink); }
+</style></head>
+<body><div class="page">
+  <section class="hero">
+    <img class="leaf" src="leaf.png" alt="">
+    <div class="eyebrow">Capstone in Motion · NJIT Fall 2026 Showcase</div>
+    <h1>Verdura Mobile</h1>
+    <p class="sub">Greenhouse monitoring and control from a phone</p>
+    <p class="pitch">Come try a student-built app that watches a real greenhouse live, controls its equipment safely, and answers questions about your plants.</p>
+    <div class="chips"><span class="chip">Live sensor readings</span><span class="chip">Safe equipment control</span><span class="chip">Ask the greenhouse</span></div>
+    <div class="date"><div class="dow">SATURDAY</div><div class="day">December 5</div></div>
+  </section>
+
+  <section class="body">
+    <div>
+      <div class="row">
+        <div class="label">Where</div>
+        <div class="big">NJIT Campus Center, 2nd Floor Ballroom</div>
+        <div class="small">Newark, NJ · Parking at the 154 Summit Street deck</div>
+      </div>
+      <div class="row">
+        <div class="label">When</div>
+        <div class="times">
+          <div class="time"><b>3–5 PM</b><span>Public showcase · doors open at 3</span></div>
+          <div class="time"><b>5–6:30 PM</b><span>Awards · everyone welcome</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="try">
+      <div class="label">At our table</div>
+      <ol>
+        <li><div class="n">1</div><div>Claim a Hub<span>Set up a greenhouse with one serial number</span></div></li>
+        <li><div class="n">2</div><div>Watch it live<span>Real readings from Verdura's sensor Nodes</span></div></li>
+        <li><div class="n">3</div><div>Ask the greenhouse<span>Plain-English answers about your plants</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="team">
+    <div class="label">The team</div>
+    <div class="members">
+      <div class="m"><b>Justin Cordova</b><span>Project Manager</span></div>
+      <div class="m"><b>Dylan Goble</b><span>API and live data</span></div>
+      <div class="m"><b>Michael Vythilengam</b><span>Design and assistant</span></div>
+      <div class="m"><b>Nicholas Agostino</b><span>Builds and release</span></div>
+      <div class="m"><b>Alexis Mulvany</b><span>QA and Hub claim</span></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="sponsor"><img src="logo.png" alt="Verdura Automations logo"><div><b>Sponsored by Verdura Automations</b>CS491 Capstone · Ying Wu College of Computing</div></div>
+    <div class="right"><b>Contact</b><br>verdura.automations@gmail.com</div>
+  </footer>
+</div>
+<script>
+  // Scale the letter-size flyer (816x1056 CSS px) to fit any screen without cropping.
+  const fitToScreen = () => {
+    const scale = Math.min(innerWidth / 816, innerHeight / 1056);
+    document.documentElement.style.setProperty('--fit', scale);
+  };
+  addEventListener('resize', fitToScreen);
+  fitToScreen();
+</script>
+</body></html>
