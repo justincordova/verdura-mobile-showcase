@@ -7,10 +7,10 @@
   @page { size: 1920px 1080px; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #0B1F15; font-family: Inter, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--fit, 1)); background: var(--cream); width: 1920px; height: 1080px; display: grid; grid-template-rows: 200px 1fr 150px; overflow: hidden; }
+  .page { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--fit, 1)); background: var(--cream); width: 1920px; height: 1080px; display: grid; grid-template-rows: 200px 1fr 178px; overflow: hidden; }
+  svg.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   header { background: var(--ink); color: #fff; display: flex; align-items: center; padding: 0 64px; position: relative; overflow: hidden; }
-  header .leaf { position: absolute; right: 360px; top: -70px; width: 330px; opacity: 0.9; }
   .titles h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 80px; line-height: 1; white-space: nowrap; }
   .titles p { font-family: Fraunces, Georgia, serif; font-size: 27px; color: var(--sage); margin-top: 10px; white-space: nowrap; }
   .team { margin-left: 40px; padding-left: 32px; border-left: 1px solid rgba(175,203,180,0.4); font-size: 16px; line-height: 1.5; color: #DDE8DF; display: grid; grid-template-columns: auto auto; column-gap: 26px; row-gap: 4px; }
@@ -22,64 +22,72 @@
   .brand .meta { font-size: 16px; color: var(--sage); line-height: 1.5; text-align: right; white-space: nowrap; }
   .brand .meta b { display: block; color: #fff; font-size: 18px; }
 
-  main { display: grid; grid-template-columns: 560px 1fr 560px; gap: 36px; padding: 36px 64px 28px; }
+  main { display: grid; grid-template-columns: 500px 1fr 500px; gap: 36px; padding: 34px 64px 26px; }
   .label { font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: var(--leaf); text-transform: uppercase; margin-bottom: 12px; }
   h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.15; margin-bottom: 16px; }
 
   .stat { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 22px; margin-bottom: 6px; }
   .stat b { font-family: Fraunces, Georgia, serif; font-size: 66px; font-weight: 600; color: var(--leaf); line-height: 1; white-space: nowrap; }
   .stat span { font-size: 19px; line-height: 1.35; }
-  .cite { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 20px; }
-  .barrier { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; }
-  .barrier i { font-style: normal; width: 40px; height: 40px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; }
+  .cite { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 18px; }
+  .barrier { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 18px; margin-bottom: 12px; }
+  .barrier i { width: 46px; height: 46px; border-radius: 12px; background: var(--sage); color: var(--ink); display: flex; align-items: center; justify-content: center; }
   .barrier b { display: block; font-size: 20px; }
-  .barrier span { font-size: 17px; color: var(--muted); line-height: 1.35; }
+  .barrier span { font-size: 16.5px; color: var(--muted); line-height: 1.35; }
 
   .product { display: flex; flex-direction: column; }
-  .product p.lead { font-size: 20px; line-height: 1.45; margin-bottom: 18px; }
-  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; }
-  .phone { display: flex; flex-direction: column; align-items: center; }
-  .shot { height: 390px; aspect-ratio: 1290 / 2796; flex: none; border: 6px solid var(--ink); border-radius: 30px; background: #fff; overflow: hidden; box-shadow: 0 10px 26px rgba(23,61,43,0.18); }
+  .product p.lead { font-size: 20px; line-height: 1.45; margin-bottom: 34px; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; flex: 1; }
+  .phone { display: flex; flex-direction: column; align-items: center; position: relative; }
+  .shot { height: 352px; aspect-ratio: 1290 / 2796; flex: none; border: 6px solid var(--ink); border-radius: 28px; background: #fff; overflow: hidden; box-shadow: 0 10px 26px rgba(23,61,43,0.18); }
   .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .phone .cap { font-size: 17px; font-weight: 600; margin-top: 10px; }
-  .phone .capsub { font-size: 15px; color: var(--muted); text-align: center; min-height: 40px; }
+  .phone .cap { font-size: 16.5px; font-weight: 600; margin-top: 12px; white-space: nowrap; }
+  .phone .capsub { font-size: 14px; color: var(--muted); text-align: center; line-height: 1.3; margin-top: 2px; }
 
   .arch { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; }
-  .flow { display: grid; grid-template-columns: 1fr 26px 1.25fr 26px 1fr; align-items: center; gap: 6px; }
-  .node { border-radius: 12px; padding: 12px 10px; text-align: center; font-size: 15px; line-height: 1.3; background: var(--card); }
-  .node b { display: block; font-size: 17px; }
+  .flow { display: grid; grid-template-columns: 1fr 22px 1.2fr 22px 1fr; align-items: center; gap: 6px; }
+  .node { border-radius: 12px; padding: 10px 8px 11px; text-align: center; font-size: 14px; line-height: 1.3; background: var(--card); display: flex; flex-direction: column; align-items: center; }
+  .node svg.ic { width: 22px; height: 22px; margin-bottom: 4px; color: var(--leaf); }
+  .node b { display: block; font-size: 16.5px; }
   .node.dark { background: var(--leaf); color: #fff; }
-  .arrow { text-align: center; color: var(--leaf); font-size: 22px; font-weight: 700; }
-  .archnote { font-size: 15px; color: var(--muted); margin-top: 12px; }
+  .node.dark svg.ic { color: var(--sun); }
+  .arrow { color: var(--leaf); display: flex; justify-content: center; }
+  .arrow svg.ic { width: 20px; height: 20px; stroke-width: 2.5; }
+  .archnote { font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.35; }
   .tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tech span { background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: 14px; font-weight: 500; }
   .results { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .res { background: var(--ink); color: #fff; border-radius: 14px; padding: 14px 18px; }
+  .res { background: var(--ink); color: #fff; border-radius: 14px; padding: 14px 18px; position: relative; }
+  .res svg.ic { position: absolute; right: 16px; top: 16px; width: 26px; height: 26px; color: var(--sage); opacity: 0.85; }
   .res b { display: block; font-family: Fraunces, Georgia, serif; font-size: 38px; font-weight: 600; color: var(--sun); line-height: 1.05; }
   .res span { font-size: 15px; color: #DDE8DF; }
   .beyond { margin-top: 12px; font-size: 16px; line-height: 1.4; }
   .beyond b { color: var(--leaf); }
 
-  footer { display: grid; grid-template-columns: 1fr 1fr 360px; gap: 36px; padding: 0 64px 34px; }
-  .fcard { border-radius: 16px; padding: 18px 22px; background: var(--card); }
-  .fcard.dark { background: var(--leaf); color: #fff; }
+  footer { display: grid; grid-template-columns: 1fr 1.25fr 360px; gap: 36px; padding: 0 64px 30px; }
+  .fcard { border-radius: 16px; padding: 18px 22px; background: var(--card); display: flex; gap: 16px; align-items: flex-start; }
+  .fcard > svg.ic { width: 30px; height: 30px; color: var(--leaf); margin-top: 2px; }
   .fcard b.h { display: block; font-family: Fraunces, Georgia, serif; font-size: 23px; font-weight: 600; margin-bottom: 4px; }
-  .fcard span { font-size: 16.5px; line-height: 1.4; }
-  .fcard.dark span { color: #E6EFE8; }
-  .contact { display: flex; align-items: center; background: #fff; border: 1px solid var(--line); }
+  .fcard span { font-size: 16px; line-height: 1.4; }
+  .fcard.next { background: var(--leaf); color: #fff; flex-direction: column; gap: 10px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+  .step { display: flex; gap: 12px; align-items: flex-start; }
+  .step i { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.12); color: var(--sun); display: flex; align-items: center; justify-content: center; flex: none; }
+  .step b { display: block; font-size: 17px; white-space: nowrap; }
+  .step span { font-size: 15px; color: #E6EFE8; line-height: 1.35; }
+  .contact { align-items: center; background: #fff; border: 1px solid var(--line); }
 
   /* Motion. Every animation repeats on a 12 s cycle (durations divide 12 s), so a recording loops with no jump. */
   .phone .shot { animation: lift 12s ease-in-out infinite; will-change: transform; }
-  .phone:nth-child(2) .shot { animation-delay: -8s; }
-  .phone:nth-child(3) .shot { animation-delay: -4s; }
+  .phone:nth-child(2) .shot, .phone:nth-child(2) .cap { animation-delay: -9s; }
+  .phone:nth-child(3) .shot, .phone:nth-child(3) .cap { animation-delay: -6s; }
+  .phone:nth-child(4) .shot, .phone:nth-child(4) .cap { animation-delay: -3s; }
   @keyframes lift {
-    0%, 33%, 100% { transform: translateY(0) scale(1); box-shadow: 0 10px 26px rgba(23,61,43,0.18); }
-    7%, 26% { transform: translateY(-16px) scale(1.04); box-shadow: 0 26px 44px rgba(23,61,43,0.30); }
+    0%, 25%, 100% { transform: translateY(0) scale(1); box-shadow: 0 10px 26px rgba(23,61,43,0.18); }
+    5%, 20% { transform: translateY(-16px) scale(1.04); box-shadow: 0 26px 44px rgba(23,61,43,0.30); }
   }
   .phone .cap { animation: capglow 12s ease-in-out infinite; }
-  .phone:nth-child(2) .cap { animation-delay: -8s; }
-  .phone:nth-child(3) .cap { animation-delay: -4s; }
-  @keyframes capglow { 0%, 33%, 100% { color: var(--ink); } 7%, 26% { color: var(--leaf); } }
+  @keyframes capglow { 0%, 25%, 100% { color: var(--ink); } 5%, 20% { color: var(--leaf); } }
 
   .barrier { animation: spotlight 12s ease-in-out infinite; }
   .cite + .barrier + .barrier { animation-delay: -8s; }
@@ -105,7 +113,7 @@
   @keyframes receive { 0%, 40%, 60%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
   .flow .node.dark, .flow .node:last-child { animation: none; }
 
-  .res { position: relative; overflow: hidden; }
+  .res { overflow: hidden; }
   .res::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.16) 50%, transparent 70%); transform: translateX(-120%); animation: shimmer 12s ease-in-out infinite; }
   .res:nth-child(2)::after { animation-delay: -11s; }
   .res:nth-child(3)::after { animation-delay: -10s; }
@@ -115,7 +123,6 @@
   .live { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; padding: 5px 12px; border-radius: 999px; z-index: 3; white-space: nowrap; }
   .live i { width: 9px; height: 9px; border-radius: 50%; background: #6EE7A0; animation: blink 1.5s ease-in-out infinite; }
   @keyframes blink { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(110,231,160,0.6); } 50% { opacity: 0.45; box-shadow: 0 0 0 6px rgba(110,231,160,0); } }
-  .phone { position: relative; }
 
   .stat b { animation: breathe 6s ease-in-out infinite; transform-origin: left center; }
   @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
@@ -142,9 +149,9 @@
       <h2>Small growers still check their greenhouses by hand</h2>
       <div class="stat"><b>60–70%</b><span>of a grower's day goes to watering, venting and climate checks</span></div>
       <div class="cite">UMass Extension, as cited by the Summer 2026 Verdura capstone team</div>
-      <div class="barrier"><i>1</i><div><b>Out of reach</b><span>Automation is built and priced for large commercial farms</span></div></div>
-      <div class="barrier"><i>2</i><div><b>Too complex</b><span>Dashboards bury growers in settings instead of answers</span></div></div>
-      <div class="barrier"><i>3</i><div><b>Hard to trust</b><span>A wrong reading or silent failure can mean lost crops</span></div></div>
+      <div class="barrier"><i><svg class="ic" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><div><b>Out of reach</b><span>Automation is built and priced for large commercial farms</span></div></div>
+      <div class="barrier"><i><svg class="ic" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg></i><div><b>Too complex</b><span>Dashboards bury growers in settings instead of answers</span></div></div>
+      <div class="barrier"><i><svg class="ic" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></i><div><b>Hard to trust</b><span>A wrong reading or silent failure can mean lost crops</span></div></div>
     </section>
 
     <section class="product">
@@ -152,6 +159,7 @@
       <h2>The greenhouse in your pocket</h2>
       <p class="lead">One app to claim a Hub, watch live readings, control equipment safely, get alerts, and ask a greenhouse chatbot about any Node.</p>
       <div class="phones">
+        <div class="phone"><div class="shot"><img src="live-home.png" alt="Home screen with the latest sample and Node list"></div><div class="cap">At a glance</div><div class="capsub">The Hub and every Node on one screen</div></div>
         <div class="phone"><div class="live"><i></i>LIVE</div><div class="shot"><img src="live-node-detail.png" alt="Node detail screen with live readings"></div><div class="cap">Live readings</div><div class="capsub">Every value shows its age</div></div>
         <div class="phone"><div class="shot"><img src="live-equipment-confirm.png" alt="Equipment confirmation sheet"></div><div class="cap">Safe control</div><div class="capsub">Nothing moves without a confirmation</div></div>
         <div class="phone"><div class="shot"><img src="live-assistant-question.png" alt="Greenhouse assistant answering a question"></div><div class="cap">Ask the greenhouse</div><div class="capsub">Plain-English answers about a Node</div></div>
@@ -163,30 +171,36 @@
       <div class="arch">
         <div class="flow">
           <div class="packet"></div>
-          <div class="node dark"><b>App</b>Expo · React Native</div>
-          <div class="arrow">→</div>
-          <div class="node"><b>Verdura cloud</b>Supabase · AWS Lambda</div>
-          <div class="arrow">→</div>
-          <div class="node"><b>Hub</b>Nodes · equipment</div>
+          <div class="node dark"><svg class="ic" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><b>App</b>Expo · React Native</div>
+          <div class="arrow"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+          <div class="node"><svg class="ic" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><b>Verdura cloud</b>Supabase · AWS Lambda</div>
+          <div class="arrow"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+          <div class="node"><svg class="ic" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.01 18H6"/><path d="M10.01 18H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg><b>Hub</b>Nodes · equipment</div>
         </div>
         <div class="archnote">The phone never talks to hardware directly. Every command is confirmed, checked and logged in the cloud.</div>
         <div class="tech"><span>TypeScript</span><span>Expo</span><span>React Native</span><span>Supabase</span><span>AWS Lambda</span><span>Jira · Scrum</span></div>
       </div>
       <div class="label">Results</div>
       <div class="results">
-        <div class="res"><b>5</b><span>two-week sprints</span></div>
-        <div class="res"><b>52</b><span>Jira stories and tasks done</span></div>
-        <div class="res"><b>1,572</b><span>automated tests passing</span></div>
-        <div class="res"><b>5.5M+</b><span>sensor readings in Verdura's cloud</span></div>
+        <div class="res"><svg class="ic" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><b>5</b><span>two-week sprints</span></div>
+        <div class="res"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5"/><path d="m9 11 3 3L22 4"/></svg><b>52</b><span>Jira stories and tasks done</span></div>
+        <div class="res"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg><b>1,572</b><span>automated tests passing</span></div>
+        <div class="res"><svg class="ic" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><b>5.5M+</b><span>sensor readings in Verdura's cloud</span></div>
       </div>
       <p class="beyond"><b>Beyond the original scope:</b> push alerts, an AI greenhouse chatbot and trend charts.</p>
     </section>
   </main>
 
   <footer>
-    <div class="fcard"><b class="h">Value</b><span>Works with Verdura's affordable Hub and Nodes, so growers check and control their greenhouse from anywhere without buying a commercial system.</span></div>
-    <div class="fcard dark"><b class="h">Limits and next steps</b><span>A Hub must be online for live data. Next: more than one Hub per greenhouse, and grow recipes that set targets automatically.</span></div>
-    <div class="fcard contact"><div><b class="h">Contact</b><span>verdura.automations@gmail.com</span></div></div>
+    <div class="fcard"><svg class="ic" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg><div><b class="h">Value</b><span>Works with Verdura's affordable Hub and Nodes, so growers manage their greenhouse from anywhere without a commercial system.</span></div></div>
+    <div class="fcard next">
+      <b class="h">What's next</b>
+      <div class="steps">
+        <div class="step"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg></i><div><b>Move to AWS</b><span>Run Verdura's backend on AWS</span></div></div>
+        <div class="step"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></i><div><b>App Store and Google Play</b><span>Release on iPhone and Android</span></div></div>
+      </div>
+    </div>
+    <div class="fcard contact"><svg class="ic" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><div><b class="h">Contact</b><span>verdura.automations@gmail.com</span></div></div>
   </footer>
 </div>
 <script>
